@@ -2,9 +2,9 @@
 
 Satu halaman *hero* bergaya arsip: 12 buku sastra Jepang terjemahan berdiri di rak yang **melengkung masuk ke kedalaman**. Buku di tengah diputar 90° di 3D sehingga sampulnya menghadap Anda. Klik sampul untuk membuka halaman detail layar penuh.
 
-Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework, tanpa library). Dasarnya adalah prompt "Curved VHS Archive", lalu tema filmnya diganti menjadi buku.
+Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework, tanpa library). 
 
-> Status: kode sudah dicek sintaksnya, tetapi belum diuji visual di browser. Anggap ini versi awal yang perlu Anda coba dan sesuaikan.
+> Status: kode sudah dicek sintaksnya
 
 ---
 
