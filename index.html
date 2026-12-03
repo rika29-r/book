@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bunko — Book Archive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,wght@0,400;1,400&family=Noto+Sans+JP:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Paper grain overlay -->
+    <div class="grain"></div>
+
+    <!-- Top bar -->
+    <header class="top">
+      <div class="brand lbl">
+        <a href="#">Bunko</a>
+        <i></i>
+        <span>Book Archive</span>
+      </div>
+      <div class="nav lbl">
+        <a href="#">Books</a>
+        <a href="#">About</a>
+        <a href="#">Journal</a>
+        <span class="burger"><i></i><i></i></span>
+      </div>
+    </header>
+
+    <!-- Halftone kanji background -->
+    <div class="kanji kl">文学</div>
+    <div class="kanji kr">の記憶</div>
+    <div class="floor"></div>
+
+    <!-- 3D shelf (tapes are created by app.js) -->
+    <section class="shelf" id="shelf">
+      <div class="stage" id="stage"></div>
+    </section>
+    <div class="ring" id="ring"><i></i></div>
+
+    <!-- Caption under the active cover -->
+    <div class="cap">
+      <div class="mask" id="mt"></div>
+      <div class="mask lbl" id="ms"></div>
+      <div class="rule"></div>
+      <div class="mask" id="my"></div>
+    </div>
+
+    <!-- Arrows -->
+    <button class="arr al" id="prev" aria-label="Previous">
+      <svg width="24" height="12" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M6 1L1 6l5 5M1 6h23"/>
+      </svg>
+    </button>
+    <button class="arr ar" id="next" aria-label="Next">
+      <svg width="24" height="12" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M18 1l5 5-5 5M23 6H0"/>
+      </svg>
+    </button>
+
+    <!-- Timeline (ticks are created by app.js) -->
+    <div class="tl" id="tl">
+      <div class="line"></div>
+      <div class="dot" id="dot"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="foot lbl">
+      <span>© Bunko. Covers generated in-page.</span>
+      <span><a href="#">FB</a> / <a href="#">TW</a></span>
+    </footer>
+
+    <!-- Detail sheet -->
+    <div class="detail" id="detail">
+      <button class="x lbl box" id="close">Close / 閉じる</button>
+      <div class="b lbl">
+        <span>Bunko</span>
+        <i></i>
+        <span>Book Archive</span>
+      </div>
+
+      <div class="dl">
+        <div class="mask lbl" id="ds"><span></span></div>
+        <div class="mask"><span id="dt"></span></div>
+        <div class="mask lbl" id="dm"><span></span></div>
+        <div class="mask"><span id="dy"></span></div>
+        <div class="mask"><span id="dc"></span></div>
+        <div class="mask">
+          <a class="watch lbl" id="watch" href="#">Find the book / 本を探す</a>
+        </div>
+      </div>
+
+      <div class="dr">
+        <svg viewBox="0 0 474 900" id="poster">
+          <defs>
+            <clipPath id="pc">
+              <rect width="474" height="900"/>
+            </clipPath>
+            <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <mask id="pm" maskUnits="userSpaceOnUse" x="0" y="0" width="474" height="900">
+              <g filter="url(#ink)" fill="#fff" id="circ"></g>
+            </mask>
+          </defs>
+          <g clip-path="url(#pc)">
+            <rect width="474" height="900" fill="#e4dfd3"/>
+            <image id="pimg" preserveAspectRatio="none" mask="url(#pm)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div class="cur" id="cur">
+      <div class="r"></div>
+      <div class="d"></div>
+      <div class="t">OPEN<br>開く</div>
+    </div>
+
+    <!-- Measures --H in pixels -->
+    <div id="probe" style="position:fixed;height:var(--H);width:0;visibility:hidden"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
