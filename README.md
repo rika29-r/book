@@ -8,6 +8,24 @@ Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework, tanpa library).
 
 ---
 
+## Tampilan website
+
+**Halaman utama** (desktop): rak melengkung dengan buku aktif di tengah, caption di bawahnya, dan garis waktu di dasar layar.
+
+![Halaman utama](screenshots/home.jpg)
+
+**Halaman detail** (setelah sampul diklik): kolom teks di kiri, sampul sebagai poster di kanan.
+
+![Halaman detail](screenshots/detail.jpg)
+
+**Tampilan HP** (lebar 390px):
+
+<img src="screenshots/mobile.jpg" alt="Tampilan HP" width="320">
+
+> Tangkapan layar diambil dari halaman ini dengan font cadangan sistem. Jika font Google Fonts termuat, huruf Inter Tight dan Newsreader akan terlihat sedikit berbeda.
+
+---
+
 ## 1. Isi paket
 
 | File | Fungsi |
@@ -16,6 +34,7 @@ Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework, tanpa library).
 | `style.css` | Seluruh gaya: token warna, tata letak, kursor, panel detail, tampilan HP. |
 | `app.js` | Data 12 buku, generator sampul dan punggung (SVG), geometri lengkung, animasi, input, garis waktu, panel detail. |
 | `books.json` | Data buku yang sama dalam JSON. **Tidak dimuat oleh halaman**, hanya salinan data. |
+| `screenshots/` | Gambar tampilan halaman (`home.jpg`, `detail.jpg`, `mobile.jpg`) yang dipakai di README. |
 | `README.md` | Dokumen ini. |
 
 ## 2. Cara menjalankan
