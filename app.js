@@ -187,6 +187,7 @@
         if (detailOpen)
             return;
         detailOpen = true;
+        $("cur").className = "cur";
         T = Math.round(T);
         const f = F[mod(T, 12)];
         $("ds").firstChild.textContent = f[2].toUpperCase() + " / " + f[3];
