@@ -2,7 +2,7 @@
 
 Satu halaman *hero* bergaya arsip: 12 buku sastra Jepang terjemahan berdiri di rak yang **melengkung masuk ke kedalaman**. Buku di tengah diputar 90° di 3D sehingga sampulnya menghadap Anda. Klik sampul untuk membuka halaman detail layar penuh.
 
-Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework, tanpa library). 
+Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework, tanpa library).
 
 > Status: kode sudah dicek sintaksnya
 
@@ -26,7 +26,46 @@ Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework, tanpa library).
 
 Tidak ada langkah build dan tidak perlu server.
 
-## 3. Daftar buku (urutan rak)
+## 3. Detail tampilan
+
+### Suasana umum
+- **Latar**: kertas krem hangat `#ECE8E0` dengan lapisan butiran halus (opasitas .6, mode *multiply*) di atas seluruh layar.
+- **Warna**: biru kobalt `#1F3FB0` untuk semua label, judul, garis, dan ikon. Tinta hitam `#141414` untuk tahun dan kursor. Abu hangat `#6D6A63` untuk teks sekunder.
+- **Huruf**: label berupa huruf kapital Inter Tight tebal 10,5px dengan jarak antar huruf lebar. Judul memakai Inter Tight semibold. Sinopsis memakai Newsreader (serif). Teks Jepang memakai Noto Sans JP.
+- **Gerak**: tidak ada efek memudar. Semua kemunculan berupa geseran mask, klip, atau perubahan skala.
+
+### Dari atas ke bawah
+1. **Bilah atas** (tinggi 76px, jarak samping 36px, semuanya kobalt). Kiri: "BUNKO", garis tipis 40px, lalu "BOOK ARCHIVE". Kanan: "BOOKS", "ABOUT", "JOURNAL", dan ikon burger dua garis (26 × 12px).
+2. **Kanji latar**: 文学 di kiri (kiri 2,4vw, atas 13vh) dan の記憶 di kanan (kanan 2,4vw, atas 9vh), ditulis vertikal dengan ukuran sekitar 19vh. Hurufnya terisi pola titik halftone biru keabuan (titik 3px) di atas lapisan warna pucat, jadi terlihat seperti cetakan sablon dan berada di belakang rak.
+3. **Rak melengkung**: berpusat sekitar 41% tinggi layar, dengan tinggi buku `min(47vh, 33vw)`. Punggung buku berdiri berjajar di kiri dan kanan, masing-masing sekitar sepuluh yang terlihat. Makin ke pinggir punggung makin kecil, makin gelap, makin rapat, makin miring ke arah tengah (sampai 26°), dan makin turun, sehingga rak terlihat seperti mangkuk dangkal.
+4. **Buku aktif**: buku di tengah diputar 90° sehingga sampulnya menghadap Anda, sedikit maju ke depan, dengan bayangan lonjong lembut di lantai di bawahnya. Sampul ini mengikuti gerak kursor dengan kemiringan kecil. Lingkaran play 42px (garis kobalt, isi krem tembus pandang, segitiga kobalt) menempel di pojok kiri bawah sampul.
+5. **Caption** (di bawah sampul, rata tengah): judul buku besar dan tebal berwarna kobalt (28–46px); baris kecil huruf kapital "PENULIS / judul Jepang"; garis pendek 18px; lalu "TAHUN — GENRE" berwarna tinta.
+6. **Panah**: dua tombol 44px berisi panah tipis (garis 1,2px) sejajar dengan judul, di kiri dan kanan caption pada jarak sekitar 19vw dari tengah.
+7. **Garis waktu**: membentang antara margin 36px di kiri dan kanan, sekitar 64px dari dasar layar. Ada garis kobalt 1px dengan tanda per tahun dari 1905 sampai 1990. Tanda tiap 10 tahun lebih tinggi dan diberi angka tahun di bawahnya. Sebuah titik kobalt 9px meluncur ke tahun buku aktif, dan area di sekitarnya bisa diklik.
+8. **Footer** (24px dari dasar): kiri "© BUNKO. COVERS GENERATED IN-PAGE.", kanan tautan "FB / TW".
+
+### Tampilan sampul dan punggung buku
+- **Punggung**: empat warna latar bergantian (pasir, kobalt, krem, merah jingga) dengan bingkai tipis. Di atas ada lingkaran berwarna, di tengah judul dicetak vertikal huruf kapital serif tebal, di bawahnya nama belakang penulis, dan paling bawah kotak "BOOK".
+- **Sampul**: latar krem berbingkai tinta. Bagian atas memuat nama penulis dengan jarak huruf lebar, lalu judul besar serif tebal beberapa baris. Di tengah ada ilustrasi sablon dua warna, dan di bawah ada judul kanji berwarna, tahun dan genre, serta lencana hitam "BOOK" di pojok kanan bawah.
+- **Empat motif ilustrasi** (berputar menurut urutan buku): matahari bulat dengan pita horizontal, pegunungan bertumpuk dengan bulan, garis gelombang berlapis, dan grid kotak berwarna.
+- **Pencahayaan**: buku yang jauh diberi bayangan hitam transparan, sedangkan sampul yang menghadap tidak. Sampul punya bayangan jatuh panjang di bawahnya.
+
+### Kursor kustom (perangkat dengan mouse)
+Kursor asli disembunyikan dan diganti cincin tinta 58px dengan titik 6px di tengah, yang mengikuti mouse dengan halus.
+- **Di atas sampul aktif**: cincin membesar 1,75 kali dan terisi kobalt, titik hilang, lalu muncul tulisan putih "OPEN / 開く".
+- **Di atas punggung buku lain**: cincin mengecil ke sekitar 0,72.
+- **Di atas tombol, tautan, atau garis waktu**: cincin mengecil ke sekitar 0,55 dan titik hilang.
+
+### Halaman detail
+- **Latar**: kertas lebih terang `#F3F0EA`, tumbuh dari persegi sampul sampai memenuhi layar.
+- **Pojok**: tombol "CLOSE / 閉じる" berkotak di kiri atas, dan "BUNKO —— BOOK ARCHIVE" berwarna kobalt di kanan atas.
+- **Kolom kiri** (rata tengah vertikal, lebar maks. 520px): label kobalt "PENULIS / judul Jepang"; judul sangat besar (44–80px) berwarna kobalt; baris abu "TAHUN / GENRE / judul asli"; sinopsis serif 17px; kredit miring abu "Written by …"; dan tombol berbingkai kobalt "FIND THE BOOK / 本を探す". Tiap baris naik dari balik mask-nya satu per satu.
+- **Kolom kanan**: sampul buku sebagai poster tinggi hingga 78vh. Gambarnya muncul seperti tinta merembes lewat tujuh bercak lingkaran bertepi compang-camping yang membesar bergantian.
+
+### Tampilan HP
+Bilah atas jadi 60px dengan hanya burger yang tersisa, buku berukuran `min(68vw, 40svh)` dan rak turun ke 43% tinggi layar, kanji latar mengecil, panah pindah ke dekat dasar di tepi layar, label tahun selang-seling disembunyikan, dan halaman detail menjadi satu kolom dengan poster di atas (46svh). Kursor kustom tidak dipakai, geser dengan jari.
+
+## 4. Daftar buku (urutan rak)
 
 | # | Judul | Penulis | Judul Jepang | Tahun | Genre |
 |---|---|---|---|---|---|
@@ -45,7 +84,7 @@ Tidak ada langkah build dan tidak perlu server.
 
 Halaman dibuka pada indeks **5** (*The Makioka Sisters*). Judul, penulis, dan tahun berasal dari hasil pencarian atau pengetahuan umum dan belum diperiksa satu per satu. Sinopsis satu kalimat ditulis sendiri, bukan dikutip.
 
-## 4. Format data (`F` di `app.js` / `books.json`)
+## 5. Format data (`F` di `app.js` / `books.json`)
 
 Di `app.js`, `F` adalah array berisi 12 larik dengan urutan:
 
@@ -55,7 +94,7 @@ Di `app.js`, `F` adalah array berisi 12 larik dengan urutan:
 
 `books.json` memuat data yang sama dalam bentuk objek (`id`, `title`, `author`, `japaneseTitle`, `originalTitleRomaji`, `year`, `genre`, `synopsis`, `openLibrarySearch`) di bawah `books`.
 
-## 5. Sampul dan punggung buku (digenerate)
+## 6. Sampul dan punggung buku (digenerate)
 
 Tidak ada file gambar. Fungsi `art(i, kind)` membuat SVG sebagai *data URI*, lalu dipasang sebagai `background-image` dengan `background-size:100% 100%`.
 
@@ -66,11 +105,11 @@ Tidak ada file gambar. Fungsi `art(i, kind)` membuat SVG sebagai *data URI*, lal
 
 Rasio sampul `474:900` dan punggung `142:840` sama dengan geometri 3D, jadi gambar pas tanpa dipotong.
 
-## 6. Geometri lengkung (inti desain)
+## 7. Geometri lengkung (inti desain)
 
 Semua dihitung ulang setiap frame di `requestAnimationFrame`.
 
-**Ukuran dasar** (dari tinggi kaset `H`, diukur lewat elemen `#probe` dengan `height:var(--H)`):
+**Ukuran dasar** (dari tinggi buku `H`, diukur lewat elemen `#probe` dengan `height:var(--H)`):
 - `ws = H·142/840` (lebar punggung)
 - `d = H·474/900` (lebar sampul)
 - `gap = H·0.035`
@@ -93,7 +132,7 @@ Semua dihitung ulang setiap frame di `requestAnimationFrame`.
 
 Buku dirender **3 kali** (36 buku, indeks virtual `v = salinan×12 + i`) agar rak berputar tanpa ujung.
 
-## 7. Animasi dan gerak
+## 8. Animasi dan gerak
 
 - **Pegas**: `s += (T−s)·(1−e^(−k·dt))` dengan k = 5.2, atau 18 saat diseret. `dt` dibatasi 50 ms. Saat `s` melewati ±4 putaran, `s` dan `T` digeser kelipatan 12.
 - **Miring sampul**: kalau kursor berada di sekitar sampul yang sudah diam, sampul miring mengikuti kursor (maks sekitar 8° horizontal, 5° vertikal). Di luar sampul miringnya sangat kecil.
@@ -103,7 +142,7 @@ Buku dirender **3 kali** (36 buku, indeks virtual `v = salinan×12 + i`) agar ra
 - **Titik garis waktu**: meluncur ke tahun buku aktif. Saat rak berputar dari buku terakhir ke pertama, titik melompat di tengah jalan.
 - **Latar**: dua kolom kanji besar bertitik halftone (文学 di kiri, の記憶 di kanan) dan lapisan butiran kertas (SVG `feTurbulence`).
 
-## 8. Panel detail
+## 9. Panel detail
 
 Klik sampul yang sedang aktif (atau tekan Enter):
 1. Panel `clip-path` tumbuh dari persegi sampul ke layar penuh, 1050 ms, `cubic-bezier(.76,0,.18,1)`.
@@ -113,7 +152,7 @@ Klik sampul yang sedang aktif (atau tekan Enter):
 
 Tutup lewat tombol CLOSE atau Escape: klip kembali ke persegi sampul (850 ms).
 
-## 9. Kontrol
+## 10. Kontrol
 
 | Aksi | Hasil |
 |---|---|
@@ -127,7 +166,7 @@ Tutup lewat tombol CLOSE atau Escape: klip kembali ke persegi sampul (850 ms).
 
 Kursor kustom (cincin) hanya muncul di perangkat dengan pointer halus, dengan keadaan `open`, `spine`, dan `btn`.
 
-## 10. Token desain (`style.css`)
+## 11. Token desain (`style.css`)
 
 ```css
 --paper:#ECE8E0; --sheet:#F3F0EA; --ink:#141414; --muted:#6D6A63;
@@ -139,15 +178,15 @@ Kursor kustom (cincin) hanya muncul di perangkat dengan pointer halus, dengan ke
 
 Font: **Inter Tight** (label, judul, tahun), **Newsreader** (sinopsis dan kredit), **Noto Sans JP** (teks Jepang dan kanji besar). Semua dimuat dari Google Fonts.
 
-## 11. Tampilan HP (≤ 767px)
+## 12. Tampilan HP (≤ 767px)
 
 Tinggi buku mengikuti `min(68vw, 40svh)`, menu teks disembunyikan (burger tetap ada), kanji latar mengecil, panah turun ke dekat bawah, label tahun selang-seling disembunyikan, panel detail menjadi satu kolom dengan poster di atas.
 
-## 12. Mengurangi gerak
+## 13. Mengurangi gerak
 
 Dengan `prefers-reduced-motion: reduce`: pegas dan angkat instan, caption berganti tanpa geser, animasi panel berdurasi 1 ms, dan poster langsung tampil penuh.
 
-## 13. Cara mengubah isi
+## 14. Cara mengubah isi
 
 - **Ganti buku**: edit larik `F` di `app.js`. Jumlah buku harus tetap **12** karena kode memakai `v % 12`, 36 salinan, dan lompatan tahun di indeks 11. Mengubah jumlah berarti mengubah angka-angka itu.
 - **Ganti warna sampul**: edit `PAL` di `app.js`, atau tambah motif di larik `m` dalam fungsi `art`.
@@ -155,10 +194,9 @@ Dengan `prefers-reduced-motion: reduce`: pegas dan angkat instan, caption bergan
 - **Ubah rentang garis waktu**: ubah `Y0` (tahun awal) dan `SP` (jumlah tahun) di `app.js`. Saat ini 1905 dan 85.
 - **Ubah kelengkungan**: `U` mengatur seberapa cepat buku mengecil di pinggir. Sudut 26° dan pengali `.42` di perhitungan `y` mengatur kemiringan dan kedalaman mangkuk.
 
-## 14. Keterbatasan yang diketahui
+## 15. Keterbatasan yang diketahui
 
 - Belum diuji visual di browser, jadi penyesuaian kecil mungkin perlu.
-- Gerak vertikal kursor kustom memakai penghalusan sederhana, bukan rumus `1 − e^(−16dt)` seperti pada spesifikasi asli.
 - Font tidak ditanam (base64), jadi butuh internet untuk tampilan yang tepat.
 - Sampul adalah ilustrasi buatan kode, bukan sampul terbitan asli.
 - Konten `books.json` tidak dibaca halaman.
