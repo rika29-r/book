@@ -130,16 +130,19 @@ button {
   -webkit-background-clip: text;
   background-clip: text;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .kl {
   left: 2.4vw;
   top: 13vh;
+  height: 2.1em;
 }
 
 .kr {
   right: 2.4vw;
   top: 9vh;
+  height: 3.15em;
 }
 
 .floor {
@@ -545,6 +548,11 @@ button {
   .arr {
     top: auto;
     bottom: 118px;
+  }
+  .foot {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 9px;
   }
   .al {
     left: 0;
